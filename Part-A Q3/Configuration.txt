@@ -1,0 +1,52 @@
+Configuration for RIPv1
+
+For Router 0
+
+Router>enable
+Router#configure terminal
+	
+Router(config)#interface gig 0/0
+Router(config-if)#ip add 50.5.5.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#interface gig 0/1
+Router(config-if)#ip address 10.10.10.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#interface se 0/0/0
+Router(config-if)#ip address 20.20.20.1 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#exit
+
+Router(config)#router rip
+Router(config-router)#network 10.10.10.0
+Router(config-router)#network 50.5.5.0
+Router(config-router)#network 20.20.20.0
+
+Router(config-router)#do wr
+
+For Router 1
+
+Router>enable
+Router#configure terminal
+
+Router(config)#interface gig 0/0
+Router(config-if)#ip add 192.168.10.1 255.255.255.0
+Router(config-if)#no sh
+
+Router(config-if)#interface gig 0/1
+Router(config-if)#ip address 172.168.10.1 255.255.0.0
+Router(config-if)#no sh
+
+Router(config-if)#interface se 0/0/0
+Router(config-if)#ip address 20.20.20.2 255.0.0.0
+Router(config-if)#no sh
+
+Router(config-if)#exit
+
+Router(config)#router rip
+Router(config-router)#network 172.168.10.0
+Router(config-router)#network 192.168.10.0
+Router(config-router)#network 20.20.20.0
+Router(config-router)#do wr

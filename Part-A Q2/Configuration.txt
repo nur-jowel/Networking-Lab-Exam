@@ -1,0 +1,36 @@
+For CSE Router Configuration
+
+Router>enable
+Router#configure terminal
+Router(config)#hostname CSE
+CSE(config)#interface gigabitethernet 0/0
+CSE(config-if)#ip address 192.168.1.1 255.255.255.0
+CSE(config-if)#no sh
+
+CSE(config-if)#ip dhcp pool CSE
+CSE(dhcp-config)#network 192.168.1.0 255.255.255.0
+CSE(dhcp-config)#default-router 192.168.1.1
+
+CSE(config-if)#interface se 0/1/0
+CSE(config-if)#ip address 172.168.0.1 255.255.0.0
+CSE(config-if)#no shutdown
+
+CSE(config-if)#exit
+CSE(config)#ip route 192.168.2.0 255.255.255.0 172.168.0.2
+
+For ECE Router Configuration
+
+Router>enable
+Router#configure terminal
+Router(config)#hostname ECE
+
+Router(config)#interface gigabitethernet 0/0
+Router(config-if)#ip address 192.168.2.1 255.255.255.0
+Router(config-if)#no shutdown
+
+ECE(config)#interface se 0/1/0
+ECE(config-if)#ip address 172.168.0.2 255.255.0.0
+ECE(config-if)#no shutdown
+
+ECE(config-if)#exit
+ECE(config)#ip route 192.168.1.0 255.255.255.0 172.168.0.1
